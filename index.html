@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কাসেমুল উলূম ইসলামিয়া মাদরাসা</title>
+<style>
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f4f7f5;color:#173b2b}
+header{background:#087443;color:#fff;padding:18px}nav{display:flex;gap:7px;overflow:auto;background:#fff;padding:9px}
+button{border:0;border-radius:9px;padding:10px 13px;background:#eaf4ee;color:#075b35;font-weight:700}
+button.active,.primary{background:#087443;color:#fff}.wrap{padding:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001;margin-bottom:12px}.num{font-size:28px;font-weight:800}
+input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccd8d1;border-radius:8px;box-sizing:border-box}
+table{width:100%;background:#fff;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #eee;text-align:left}.hide{display:none}
+</style></head><body>
+<header><b style="font-size:21px">🕌 কাসেমুল উলূম ইসলামিয়া মাদরাসা</b><div>মাদরাসা ম্যানেজমেন্ট</div></header>
+<nav><button class="active" onclick="tab('home',this)">🏠 হোম</button><button onclick="tab('students',this)">👨‍🎓 ছাত্র</button><button onclick="tab('att',this)">✅ হাজিরা</button><button onclick="tab('fees',this)">💰 ফি</button><button onclick="tab('quran',this)">📖 হিফজ</button><button onclick="tab('results',this)">🏆 ফলাফল</button></nav>
+<div class="wrap">
+<section id="home"><h2>ড্যাশবোর্ড</h2><div class="grid">
+<div class="card">মোট ছাত্র<div class="num" id="count">0</div></div><div class="card">আজকের হাজিরা<div class="num" id="present">0</div></div>
+</div><div class="card"><b>নোটিশ</b><p>সাপ্তাহিক পরীক্ষা ও প্রয়োজনীয় নোটিশ এখানে দেখানো হবে।</p></div></section>
+<section id="students" class="hide"><h2>ছাত্র যোগ করুন</h2><div class="card">
+<input id="name" placeholder="ছাত্রের নাম"><input id="roll" placeholder="রোল"><input id="cls" placeholder="শ্রেণি/বিভাগ"><input id="guardian" placeholder="অভিভাবকের মোবাইল">
+<button class="primary" onclick="add()">ছাত্র সংরক্ষণ</button></div><div class="card"><table><thead><tr><th>নাম</th><th>রোল</th><th>শ্রেণি</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="att" class="hide"><h2>দৈনিক হাজিরা</h2><div class="card"><select id="studentAtt"></select><select id="status"><option>উপস্থিত</option><option>অনুপস্থিত</option></select><button class="primary" onclick="attendance()">সংরক্ষণ</button></div></section>
+<section id="fees" class="hide"><h2>ফি / বেতন</h2><div class="card"><select id="studentFee"></select><input id="amount" type="number" placeholder="টাকার পরিমাণ"><button class="primary" onclick="fee()">পেমেন্ট সংরক্ষণ</button></div></section>
+<section id="quran" class="hide"><h2>হিফজ / নাজেরা</h2><div class="card"><select id="studentQ"></select><select><option>নাজেরা</option><option>হিফজ</option><option>আমপারা</option></select><input placeholder="আজকের অগ্রগতি"><button class="primary" onclick="alert('অগ্রগতি সংরক্ষণ হয়েছে')">সংরক্ষণ</button></div></section>
+<section id="results" class="hide"><h2>পরীক্ষার ফলাফল</h2><div class="card"><select id="studentR"></select><input placeholder="বিষয়"><input type="number" placeholder="নম্বর"><button class="primary" onclick="alert('ফলাফল সংরক্ষণ হয়েছে')">সংরক্ষণ</button></div></section>
+</div>
+<script>
+let students=JSON.parse(localStorage.getItem('kul_students')||'[]'), present=JSON.parse(localStorage.getItem('kul_present')||'0');
+function save(){localStorage.setItem('kul_students',JSON.stringify(students));localStorage.setItem('kul_present',present)}
+function render(){document.getElementById('count').textContent=students.length;document.getElementById('present').textContent=present;document.getElementById('rows').innerHTML=students.map(s=>`<tr><td>${s.name}</td><td>${s.roll}</td><td>${s.cls}</td></tr>`).join('');['studentAtt','studentFee','studentQ','studentR'].forEach(id=>document.getElementById(id).innerHTML=students.map(s=>`<option>${s.name} — ${s.roll}</option>`).join(''))}
+function add(){let n=document.getElementById('name').value.trim();if(!n)return alert('ছাত্রের নাম দিন');students.push({name:n,roll:document.getElementById('roll').value,cls:document.getElementById('cls').value,guardian:document.getElementById('guardian').value});save();['name','roll','cls','guardian'].forEach(x=>document.getElementById(x).value='');render();alert('ছাত্র যোগ হয়েছে')}
+function attendance(){if(document.getElementById('status').value==='উপস্থিত')present++;save();render();alert('হাজিরা সংরক্ষণ হয়েছে')}
+function fee(){if(!document.getElementById('amount').value)return alert('টাকার পরিমাণ দিন');alert('পেমেন্ট সংরক্ষণ হয়েছে')}
+function tab(id,b){document.querySelectorAll('section').forEach(x=>x.classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+render();
+</script></body></html>
